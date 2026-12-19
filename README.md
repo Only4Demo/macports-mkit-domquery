@@ -2,7 +2,8 @@
 
 Add to `/opt/local/etc/macports/sources.conf`:
 ```
-https://github.com```
+https://https://github.com [nosync]
+```
 Then run:
 ```bash
 sudo port sync && sudo port install mkit-domquery && domquery-setup
