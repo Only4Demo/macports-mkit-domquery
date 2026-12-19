@@ -2,7 +2,7 @@
 
 Add to `/opt/local/etc/macports/sources.conf`:
 ```
-https://https://github.com [nosync]
+https://github.com/Only4Demo/macports-mkit-domquery.git [nosync]
 ```
 Then run:
 ```bash
