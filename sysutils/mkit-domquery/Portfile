@@ -1,0 +1,34 @@
+# -*- coding: utf-8; mode: tcl; tab-width: 4; indent-tabs-mode: nil; c-basic-offset: 4 -*- vim:fenc=utf-8:ft=tcl:et:sw=4:ts=4:sts=4
+PortSystem          1.0
+PortGroup           github 1.0
+
+github.setup        Only4Demo MKIT-DomQuery 4.27.0 v
+name                mkit-domquery
+categories          sysutils net
+platforms           any
+supported_archs     noarch
+license             MIT
+maintainers         nomaintainer
+description         CLI toolkit for domain availability, RDAP/WHOIS, DNS security & SSL audits
+long_description    Modular cross-platform terminal toolkit with 31 domq-* commands for RDAP/WHOIS checks, DNS/SSL audits, brand checks and HTML/PDF reports.
+homepage            https://domquery.de
+
+checksums           sha256  d13bec42af6c4fd7b4c54fb2d99ca8fd77bd461dc5fe78414c9d2b39edce3d8f \
+                    size    205000
+
+depends_run         port:python312
+
+use_configure       no
+build               {}
+
+destroot {
+    set share ${destroot}${prefix}/share/mkit-domquery
+    xinstall -d ${share}
+    xinstall -m 644 ${worksrcpath}/domquery.zsh ${worksrcpath}/domquery.bash ${worksrcpath}/domquery_linux.bash ${worksrcpath}/VERSION ${worksrcpath}/README.md ${worksrcpath}/LICENSE ${share}/
+    xinstall -m 755 ${worksrcpath}/install.sh ${share}/
+    set bin [open "${destroot}${prefix}/bin/domquery-setup" w 0755]
+    puts $bin "#!/usr/bin/env bash\nexec bash \"${prefix}/share/mkit-domquery/install.sh\" \"\$@\""
+    close $bin
+}
+
+notes "Run once to register the 31 domq-* functions in your shell (~/.zshrc or ~/.bashrc):\n  domquery-setup"
