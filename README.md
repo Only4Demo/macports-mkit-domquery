@@ -25,7 +25,7 @@ sudo nano /opt/local/etc/macports/sources.conf
 Scrolle mit den Pfeiltasten ganz nach unten (direkt **über** die Zeile `rsync://rsync.macports.org/...`) und füge exakt folgende Zeile ein:
 
 ```text
-https://github.com/Only4Demo/macports-mkit-domquery.git [nosync]
+file:///opt/local/var/macports/sources/github.com/Only4Demo/macports-mkit-domquery [nosync]
 ```
 
 *(Hinweis: Das `.git` sowie `[nosync]` am Zeilenende sind für MacPorts technisch erforderlich.)*  
@@ -35,7 +35,9 @@ Speichere die Datei mit **`Ctrl + O`**, bestätige mit **`Enter`** und schließe
 Führe anschließend diesen Befehl im Terminal aus:
 
 ```bash
-sudo port sync && sudo port install mkit-domquery && domquery-setup
+PDIR="/opt/local/var/macports/sources/github.com/Only4Demo/macports-mkit-domquery"
+sudo mkdir -p "$(dirname "$PDIR")" && sudo git clone https://github.com/Only4Demo/macports-mkit-domquery.git "$PDIR" && (cd "$PDIR" && sudo portindex)
+sudo port install mkit-domquery && domquery-setup
 ```
 
 Lade danach deine Shell einmal neu (oder öffne ein neues Terminal-Fenster):
@@ -50,7 +52,8 @@ source ~/.zshrc
 
 * **Toolkit aktualisieren:**
   ```bash
-  sudo port sync && sudo port upgrade mkit-domquery && domquery-setup
+  PDIR="/opt/local/var/macports/sources/github.com/Only4Demo/macports-mkit-domquery"
+sudo git -C "$PDIR" pull && (cd "$PDIR" && sudo portindex) && sudo port upgrade mkit-domquery && domquery-setup
   ```
 * **Toolkit wieder entfernen:**
   ```bash
