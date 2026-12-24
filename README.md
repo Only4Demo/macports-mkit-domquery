@@ -3,7 +3,7 @@
 **🤖 Transparenzhinweis gemäß EU AI Act (Verordnung (EU) 2024/1689, Art. 50):**  
 Dieses Repository und das zugehörige MacPorts-`Portfile` wurden unter Einsatz von Künstlicher Intelligenz (**AI GENERATED**) erstellt und gepflegt. **Verwende Code mit Vorsicht.**
 
-Offizielles MacPorts-Repository für **[MKIT-DomQuery](https://github.com/Only4Demo/MKIT-DomQuery)** ([DomQuery.de](https://domquery.de)) – das modulare CLI-Toolkit mit **33 Befehlen** zur Domain-Verfügbarkeitsprüfung (RDAP/WHOIS), DNS/SSL-Audits, Markenrecherche (DPMA/EUIPO/WIPO) und Pitch-Exposés.
+Offizielles MacPorts-Repository für **[MKIT-DomQuery](https://github.com/Only4Demo/MKIT-DomQuery)** ([DomQuery.de](https://domquery.de)) – das modulare CLI-Toolkit mit **41 Befehlen** zur Domain-Verfügbarkeitsprüfung (RDAP/WHOIS), DNS/SSL-Audits, Markenrecherche (DPMA/EUIPO/WIPO) und Pitch-Exposés.
 
 ---
 
@@ -64,6 +64,6 @@ sudo git -C "$PDIR" pull && (cd "$PDIR" && sudo portindex) && sudo port upgrade 
 
 ## 🔗 Weiterführende Links
 
-* **Hauptprojekt & vollständige 33-Befehle-Übersicht:** [https://github.com/Only4Demo/MKIT-DomQuery](https://github.com/Only4Demo/MKIT-DomQuery)
+* **Hauptprojekt & vollständige 41-Befehle-Übersicht:** [https://github.com/Only4Demo/MKIT-DomQuery](https://github.com/Only4Demo/MKIT-DomQuery)
 * **Website & Live-Befehls-Konfigurator:** [https://domquery.de](https://domquery.de)
 * **Lizenz:** MIT-Lizenz (siehe Haupt-Repository)
